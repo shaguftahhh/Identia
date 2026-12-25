@@ -1,0 +1,678 @@
+/**
+ * layout.css
+ * Dark-studio backdrop, layered radial spotlight behind the card,
+ * frosted-glass control panels, typography hierarchy, and mobile-first layout.
+ */
+
+:root {
+  --studio-bg: #070d1f;
+  --studio-surface: rgba(15, 25, 52, 0.56);
+  --studio-surface-strong: rgba(13, 22, 46, 0.78);
+  --studio-border: rgba(255, 255, 255, 0.1);
+  --studio-border-soft: rgba(255, 255, 255, 0.06);
+  --studio-electric: #3d7bff;
+  --studio-electric-hover: #5690ff;
+  --studio-mint: #5ce1c6;
+  --studio-ink: #f4f7ff;
+  --studio-muted: #9aaad0;
+  --studio-dim: #7384ad;
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    background-color: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--studio-mint);
+    outline-offset: 2px;
+  }
+}
+
+/* Deep navy studio stage with multi-stop radial spotlight behind centre stage */
+.studio-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--studio-bg);
+  background-image:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(61, 123, 255, 0.2) 0%,
+      rgba(61, 123, 255, 0.08) 26%,
+      rgba(92, 225, 198, 0.04) 42%,
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 80% 45% at 50% 100%,
+      rgba(61, 123, 255, 0.14) 0%,
+      transparent 62%
+    ),
+    linear-gradient(180deg, #050a18 0%, #070d1f 55%, #060b1b 100%);
+  overflow: hidden;
+}
+
+/* Subtle architectural grid floor hint + fine vignette for depth */
+.studio-vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      transparent 38%,
+      rgba(3, 6, 16, 0.62) 100%
+    );
+}
+
+/* Soft spotlight bloom directly behind the suspended card */
+.studio-spotlight {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(680px, 92vw);
+  height: min(680px, 92vw);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    var(--card-glow, rgba(61, 123, 255, 0.34)) 0%,
+    rgba(61, 123, 255, 0.12) 34%,
+    transparent 68%
+  );
+  filter: blur(28px);
+  opacity: 0.72;
+  transition: background 450ms ease, opacity 450ms ease;
+  z-index: 0;
+}
+
+/* Top header — floats cleanly at left/right so the lanyard hangs from the top edge */
+.studio-header {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Signature IDentia dashboard brand lockup */
+.brand-mark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  padding: 4px 6px 4px 2px;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 180ms ease;
+}
+
+.brand-mark-btn:hover {
+  transform: translateY(-1px);
+}
+
+.brand-icon-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background:
+    linear-gradient(145deg, rgba(61, 123, 255, 0.28) 0%, rgba(12, 22, 52, 0.92) 55%, rgba(92, 225, 198, 0.2) 100%);
+  border: 1px solid rgba(160, 200, 255, 0.34);
+  box-shadow:
+    0 10px 26px rgba(2, 8, 26, 0.6),
+    0 0 22px rgba(61, 123, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  overflow: hidden;
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.brand-mark-btn:hover .brand-icon-shell {
+  border-color: rgba(92, 225, 198, 0.55);
+  box-shadow:
+    0 12px 30px rgba(2, 8, 26, 0.7),
+    0 0 26px rgba(92, 225, 198, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.brand-wordmark-row {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.brand-text-id {
+  font-weight: 700;
+  background: linear-gradient(115deg, #74a8ff 0%, #3d7bff 42%, #5ce1c6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(61, 123, 255, 0.38));
+}
+
+.brand-text-entia {
+  font-weight: 600;
+  color: #f4f7ff;
+  letter-spacing: -0.03em;
+}
+
+.brand-wordmark-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 2px;
+  border-radius: 9999px;
+  background: #5ce1c6;
+  box-shadow: 0 0 10px rgba(92, 225, 198, 0.85);
+}
+
+.brand-subline {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(154, 170, 208, 0.82);
+  line-height: 1;
+}
+
+/* Main centre stage holding the hanging card */
+.studio-stage {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 16px 18px;
+  perspective: 1400px;
+}
+
+.studio-stage--opening {
+  justify-content: flex-start;
+  padding-bottom: 24px;
+}
+
+/* Responsive card scaling wrapper — exact height matches scaled lanyard + card */
+.card-scale-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transform-origin: top center;
+  flex-shrink: 0;
+}
+
+/* Frosted-glass control dock */
+.glass-panel {
+  background: var(--studio-surface);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid var(--studio-border);
+  box-shadow:
+    0 24px 60px rgba(2, 6, 18, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.studio-dock-wrap {
+  position: relative;
+  z-index: 25;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 24px;
+}
+
+.studio-dock {
+  width: fit-content;
+  max-width: min(940px, 100%);
+  border-radius: 22px;
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
+}
+
+.dock-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dock-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--studio-dim);
+  white-space: nowrap;
+}
+
+/* Primary opening CTA */
+.studio-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 30px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #4b86ff 0%, #316ef2 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 14px 36px rgba(61, 123, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.studio-cta:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 42px rgba(61, 123, 255, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.05);
+}
+
+.studio-cta:active {
+  transform: translateY(0);
+}
+
+/* Segmented toggle buttons inside frosted dock */
+.dock-segment {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(5, 10, 24, 0.52);
+  border: 1px solid var(--studio-border-soft);
+}
+
+.dock-segment-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--studio-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+  white-space: nowrap;
+}
+
+.dock-segment-btn:hover {
+  color: #ffffff;
+}
+
+.dock-segment-btn[aria-pressed='true'] {
+  background: rgba(61, 123, 255, 0.24);
+  color: #f4f7ff;
+  box-shadow: inset 0 0 0 1px rgba(92, 160, 255, 0.42);
+}
+
+/* Design swatch buttons */
+.swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch-btn {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  padding: 0;
+}
+
+.swatch-btn:hover {
+  transform: translateY(-1px) scale(1.06);
+}
+
+.swatch-btn[aria-pressed='true'] {
+  border-color: var(--studio-mint);
+  box-shadow: 0 0 0 3px rgba(92, 225, 198, 0.22);
+  transform: scale(1.08);
+}
+
+/* Inline editable card text affordance */
+.card-editable {
+  position: relative;
+  display: inline-block;
+  border-radius: 5px;
+  cursor: text;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.card-editable:hover {
+  background-color: rgba(92, 225, 198, 0.14);
+  box-shadow: 0 0 0 1px rgba(92, 225, 198, 0.42);
+}
+
+.card-editable:focus-visible {
+  outline: 2px solid #5ce1c6;
+  outline-offset: 2px;
+}
+
+.card-inline-input {
+  width: 100%;
+  min-width: 72px;
+  background: rgba(7, 13, 31, 0.88);
+  color: #f4f7ff;
+  border: 1.5px solid #5ce1c6;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: 1.25;
+  box-shadow: 0 0 0 3px rgba(92, 225, 198, 0.22);
+}
+
+/* 3D card flip geometry — isolated, Z-separated, and midpoint-gated so faces never bleed or merge */
+.card-flip-perspective {
+  perspective: 1400px;
+  transform-style: flat;
+}
+
+.card-flip-scene {
+  position: relative;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flip-scene.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: flat;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.card-face--front {
+  transform: rotateY(0deg) translateZ(2px);
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity 0s linear 310ms,
+    visibility 0s linear 310ms;
+}
+
+.card-face--back {
+  transform: rotateY(180deg) translateZ(2px);
+  z-index: 1;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0s linear 310ms,
+    visibility 0s linear 310ms;
+}
+
+.card-flip-scene.is-flipped .card-face--front {
+  z-index: 1;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-flip-scene.is-flipped .card-face--back {
+  z-index: 2;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Holographic foil strip */
+.holo-foil-strip {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background-image: linear-gradient(
+    var(--foil-angle, 115deg),
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(92, 225, 198, 0.72) 18%,
+    rgba(98, 152, 255, 0.78) 36%,
+    rgba(255, 154, 212, 0.74) 54%,
+    rgba(255, 221, 128, 0.78) 72%,
+    rgba(92, 225, 198, 0.65) 88%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  background-size: 240% 240%;
+  background-position: var(--foil-pos, 50% 50%);
+  opacity: var(--foil-opacity, 0.65);
+  transition: background-position 120ms ease-out, opacity 180ms ease;
+}
+
+.holo-foil-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 10px,
+    rgba(255, 255, 255, 0.26) 10px,
+    rgba(255, 255, 255, 0.26) 11px
+  );
+  mix-blend-mode: overlay;
+}
+
+@media (max-width: 640px) {
+  .studio-header {
+    padding: 16px 16px 0;
+  }
+
+  .studio-dock {
+    padding: 12px 14px;
+    border-radius: 18px;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .dock-group {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Studio split workspace: guided panel left, hanging live card right */
+.studio-workspace {
+  position: relative;
+  z-index: 10;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 18px 24px 28px;
+  display: grid;
+  grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.studio-form-panel {
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.studio-input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(6, 12, 28, 0.72);
+  color: #f4f7ff;
+  padding: 0 13px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.studio-input::placeholder {
+  color: #6b7da6;
+}
+
+.studio-input:focus {
+  outline: none;
+  border-color: #3d7bff;
+  box-shadow: 0 0 0 3px rgba(61, 123, 255, 0.22);
+  background: rgba(8, 16, 38, 0.9);
+}
+
+.studio-input[aria-invalid='true'] {
+  border-color: #fb7185;
+  box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.16);
+}
+
+.studio-stage-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: sticky;
+  top: 20px;
+}
+
+/* Off-screen flat export portal (html2canvas captures clean, flat DOM with zero 3D tilt) */
+.export-portal {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+
+/* Two-sided print sheet hidden on screen, sole output on @media print */
+.print-sheet {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .studio-workspace {
+    grid-template-columns: 1fr;
+    padding: 14px 16px 28px;
+    gap: 20px;
+  }
+
+  .studio-stage-pane {
+    position: relative;
+    top: 0;
+    order: -1;
+  }
+
+  .studio-form-panel {
+    padding: 18px;
+  }
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 8mm;
+  }
+
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-sheet {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 10mm !important;
+    padding: 10mm !important;
+    flex-wrap: wrap !important;
+  }
+
+  .print-card-mm {
+    transform-origin: top left !important;
+  }
+}
+

@@ -1,0 +1,179 @@
+/**
+ * animation.css
+ * Lanyard drop-in pendulum swing, ambient resting sway, mint landing glow
+ * for inline-edited fields, and reduced-motion accessibility fallbacks.
+ */
+
+@keyframes lanyardDropSwing {
+  0% {
+    transform: translateY(-165px) rotate(-11deg);
+    opacity: 0;
+  }
+  26% {
+    transform: translateY(10px) rotate(6.5deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+  68% {
+    transform: translateY(1px) rotate(2.1deg);
+  }
+  84% {
+    transform: translateY(0) rotate(-0.9deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes lanyardIdleSway {
+  0%,
+  100% {
+    transform: rotate(-0.6deg);
+  }
+  50% {
+    transform: rotate(0.6deg);
+  }
+}
+
+@keyframes landingMintGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(92, 225, 198, 0.72), 0 0 18px rgba(92, 225, 198, 0.55);
+    background-color: rgba(92, 225, 198, 0.24);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgba(92, 225, 198, 0.16), 0 0 22px rgba(92, 225, 198, 0.28);
+    background-color: rgba(92, 225, 198, 0.12);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(92, 225, 198, 0);
+    background-color: transparent;
+  }
+}
+
+@keyframes heroCopyReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spotlightBreath {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.84;
+    transform: translate(-50%, -50%) scale(1.045);
+  }
+}
+
+/* Drop-in pendulum pivot originates at the top ceiling anchor of the lanyard */
+.lanyard-pendulum {
+  transform-origin: 50% 0%;
+  animation: lanyardDropSwing 1350ms cubic-bezier(0.22, 0.9, 0.34, 1) forwards;
+}
+
+.lanyard-sway-layer {
+  transform-origin: 50% 0%;
+  animation: lanyardIdleSway 6.2s ease-in-out infinite 1350ms;
+}
+
+.opening-copy-enter {
+  animation: heroCopyReveal 720ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+}
+
+.studio-spotlight--ambient {
+  animation: spotlightBreath 7s ease-in-out infinite;
+}
+
+/* Brief mint glow where an edited answer lands on the card */
+[data-glow='true'] {
+  animation: landingMintGlow 920ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Smooth tilt container (driven by JS mouse/touch offsets) */
+.card-tilt-layer {
+  transition: transform 160ms ease-out;
+  will-change: transform;
+}
+
+.card-tilt-layer.is-resting {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes printerSlideOut {
+  0% {
+    transform: translateY(-96%);
+    opacity: 0.4;
+  }
+  70% {
+    transform: translateY(4%);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes confettiPop {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.9);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx, 40px), var(--ty, -80px)) rotate(var(--rot, 180deg)) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.printer-card-slide {
+  animation: printerSlideOut 850ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.printer-confetti {
+  position: absolute;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  animation: confettiPop 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Respect user reduced-motion preferences across every animation */
+@media (prefers-reduced-motion: reduce) {
+  .lanyard-pendulum,
+  .lanyard-sway-layer,
+  .opening-copy-enter,
+  .studio-spotlight--ambient,
+  .printer-card-slide,
+  .printer-confetti,
+  [data-glow='true'] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .printer-confetti {
+    display: none !important;
+  }
+
+  .card-flip-scene,
+  .card-face,
+  .card-tilt-layer,
+  .holo-foil-strip {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

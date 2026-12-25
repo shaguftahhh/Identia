@@ -1,0 +1,6 @@
+{
+  "name": "CampusCard",
+  "description": "Fill in your details and watch your student ID come to life. Create, theme, download, and print crisp portrait student ID cards in under a minute.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
