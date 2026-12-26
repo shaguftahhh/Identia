@@ -25,6 +25,14 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // Copy standalone vanilla HTML/CSS/JS runtime files into dist/
+          for (const file of ['script.js', 'style.css']) {
+            const srcFile = path.resolve(__dirname, file);
+            const destFile = path.resolve(distDir, file);
+            if (fs.existsSync(distDir) && fs.existsSync(srcFile)) {
+              fs.copyFileSync(srcFile, destFile);
+            }
+          }
         },
       },
     ],

@@ -3,21 +3,307 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IDentia — Student ID Card Studio</title>
+    <title>IDentia — Identity Studio</title>
     <meta
       name="description"
-      content="Design a tactile student ID card hanging in a dark studio, with live inline editing, six curated designs, and holographic foil."
+      content="Create a student ID card in four quick steps: crop your photo, flip to verify the back, save locally, export high-res PNG, or print at exact CR80 size (54 × 85.6 mm)."
     />
-    <meta property="og:title" content="IDentia — Student ID Card Studio" />
+    <meta property="og:title" content="IDentia — Identity Studio" />
     <meta
       property="og:description"
-      content="Watch your student identity come to life at centre stage."
+      content="Your campus identity, made on stage."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Google Fonts: Sora (headings) and Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="studio-shell" class="studio-shell">
+      <div class="studio-vignette" aria-hidden="true"></div>
+      <div class="studio-spotlight" aria-hidden="true"></div>
+
+      <!-- ==================== TOP HEADER ==================== -->
+      <header class="studio-header">
+        <button
+          id="brand-home-btn"
+          type="button"
+          class="brand-mark-btn"
+          aria-label="IDentia — Identity Studio Home"
+        >
+          <span class="brand-icon-shell" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="identia-logo-grad" x1="4" y1="3" x2="22" y2="23" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6AA2FF" />
+                  <stop offset="55%" stop-color="#4C7DF5" />
+                  <stop offset="100%" stop-color="#7EE0C0" />
+                </linearGradient>
+              </defs>
+              <rect x="4.5" y="3" width="17" height="20" rx="4" stroke="url(#identia-logo-grad)" stroke-width="1.9" fill="rgba(12,24,58,0.72)" />
+              <rect x="10" y="5.5" width="6" height="1.8" rx="0.9" fill="url(#identia-logo-grad)" />
+              <circle cx="13" cy="11.2" r="2.5" fill="#FFFFFF" />
+              <path d="M9.2 16.4C9.7 14.8 11.2 14.2 13 14.2C14.8 14.2 16.3 14.8 16.8 16.4" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+              <rect x="8" y="18.8" width="10" height="1.9" rx="0.95" fill="#7EE0C0" />
+            </svg>
+          </span>
+          <span class="brand-wordmark-stack">
+            <span class="brand-wordmark-row">
+              <span class="brand-text-id">ID</span><span class="brand-text-entia">entia</span><span class="brand-wordmark-dot" aria-hidden="true"></span>
+            </span>
+            <span class="brand-subline">Identity Studio</span>
+          </span>
+        </button>
+
+        <button id="header-cards-btn" type="button" class="header-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+          </svg>
+          <span>My cards</span>
+          <span id="saved-count-badge" class="count-badge hidden">0</span>
+        </button>
+      </header>
+
+      <!-- ==================== LANDING SCREEN ==================== -->
+      <main id="landing-view" class="landing-view">
+        <div id="landing-card-mount" class="card-mount-host"></div>
+
+        <section class="landing-copy" aria-label="Welcome to IDentia">
+          <h1 class="landing-title">Your campus identity, made on stage.</h1>
+          <p class="landing-subtitle">
+            Fill four quick steps, crop your photo, flip to verify the back, and save or print at exact ID size.
+          </p>
+          <button id="create-id-btn" type="button" class="primary-btn">
+            <span>Create my ID</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      </main>
+
+      <!-- ==================== BUILDER SCREEN ==================== -->
+      <main id="builder-view" class="builder-view hidden">
+        <!-- Live Hanging Card Preview on Top -->
+        <section class="builder-stage" aria-label="Live ID card preview">
+          <div id="builder-card-mount" class="card-mount-host"></div>
+
+          <div class="stage-controls">
+            <button id="stage-flip-btn" type="button" class="header-btn" aria-label="Flip card to back">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              <span id="stage-flip-label">Flip to back</span>
+            </button>
+            <span class="stage-hint">Click any text to edit live · Drag to swing</span>
+          </div>
+        </section>
+
+        <!-- Frosted-Glass 4-Step Builder Panel -->
+        <form id="builder-form" class="glass-panel builder-panel" novalidate>
+          <nav class="step-tabs" aria-label="ID builder steps">
+            <button type="button" class="step-tab is-active" data-step="you">1. You</button>
+            <button type="button" class="step-tab" data-step="course">2. Your course</button>
+            <button type="button" class="step-tab" data-step="photo">3. Your photo</button>
+            <button type="button" class="step-tab" data-step="style">4. Your style</button>
+          </nav>
+
+          <div class="step-heading">
+            <h1 id="step-title" class="step-title">Who is this card for?</h1>
+            <p id="step-subtitle" class="step-subtitle">
+              Details update the card as you type.
+            </p>
+          </div>
+
+          <!-- STEP 1: YOU -->
+          <section class="step-pane" data-pane="you">
+            <label class="field-group">
+              <span class="field-label">Full name <span class="req">*</span></span>
+              <input id="input-name" type="text" class="studio-input" placeholder="Maya Lin" data-focus-side="front" required />
+              <span id="err-name" class="field-error hidden" role="alert"></span>
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">Campus email <span class="req">*</span></span>
+              <input id="input-email" type="email" class="studio-input" placeholder="maya.lin@northstar.edu" data-focus-side="back" required />
+              <span id="err-email" class="field-error hidden" role="alert"></span>
+            </label>
+
+            <div class="field-row-2">
+              <label class="field-group">
+                <span class="field-label">Phone (back only) <span class="req">*</span></span>
+                <input id="input-phone" type="tel" class="studio-input" placeholder="+1 (415) 555-0194" data-focus-side="back" required />
+                <span id="err-phone" class="field-error hidden" role="alert"></span>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">Blood group</span>
+                <select id="input-blood" class="studio-input studio-select" data-focus-side="back">
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </label>
+            </div>
+
+            <p class="privacy-note">
+              Phone and blood group appear only on the back and are never put in the QR code.
+            </p>
+          </section>
+
+          <!-- STEP 2: YOUR COURSE -->
+          <section class="step-pane hidden" data-pane="course">
+            <label class="field-group">
+              <span class="field-label">College / University <span class="req">*</span></span>
+              <input id="input-college" type="text" class="studio-input" placeholder="Northstar Institute of Technology" data-focus-side="front" required />
+              <span id="err-collegeName" class="field-error hidden" role="alert"></span>
+            </label>
+
+            <div class="field-row-2">
+              <label class="field-group">
+                <span class="field-label">Course / Degree <span class="req">*</span></span>
+                <input id="input-course" type="text" class="studio-input" placeholder="B.Des Interaction Design" data-focus-side="front" required />
+                <span id="err-course" class="field-error hidden" role="alert"></span>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">Year <span class="req">*</span></span>
+                <input id="input-year" type="text" class="studio-input" placeholder="Year 3" data-focus-side="front" required />
+                <span id="err-year" class="field-error hidden" role="alert"></span>
+              </label>
+            </div>
+
+            <div class="field-row-2">
+              <label class="field-group">
+                <span class="field-label">Student ID <span class="req">*</span></span>
+                <input id="input-student-id" type="text" class="studio-input uppercase-input" placeholder="IDT-2026-0418" data-focus-side="front" required />
+                <span id="err-studentId" class="field-error hidden" role="alert"></span>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">Valid thru <span class="req">*</span></span>
+                <input id="input-valid-till" type="month" class="studio-input" data-focus-side="front" required />
+                <span id="err-validTill" class="field-error hidden" role="alert"></span>
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span class="field-label">Card tagline</span>
+              <input id="input-tagline" type="text" class="studio-input" placeholder="Learn today. Build tomorrow." data-focus-side="front" />
+            </label>
+          </section>
+
+          <!-- STEP 3: YOUR PHOTO -->
+          <section class="step-pane hidden" data-pane="photo">
+            <input id="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden" tabindex="-1" aria-hidden="true" />
+
+            <button id="photo-dropzone" type="button" class="photo-dropzone">
+              <span class="dropzone-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" x2="12" y1="3" y2="15" />
+                </svg>
+              </span>
+              <span class="dropzone-title">Upload your photo</span>
+              <span class="dropzone-hint">Click to browse or drag &amp; drop · JPG, PNG, WebP · max 2 MB</span>
+            </button>
+
+            <div id="photo-editor-controls" class="photo-editor-controls hidden">
+              <div class="crop-preview-wrap">
+                <div class="crop-canvas-frame">
+                  <canvas id="photo-crop-canvas" class="crop-canvas" aria-label="Drag to position photo"></canvas>
+                </div>
+                <p class="crop-hint">Drag inside the frame to position your photo, adjust zoom, then click Crop.</p>
+              </div>
+
+              <label class="slider-box">
+                <span class="slider-head">
+                  <span>Zoom</span>
+                  <span id="zoom-val" class="tabular">100%</span>
+                </span>
+                <input id="photo-zoom" type="range" min="1" max="2.6" step="0.02" value="1" />
+              </label>
+
+              <div class="photo-action-row">
+                <button id="photo-crop-btn" type="button" class="primary-btn primary-btn--sm flex-1">Crop &amp; apply</button>
+                <button id="photo-replace-btn" type="button" class="mini-btn mini-btn--tall">Replace</button>
+                <button id="photo-remove-btn" type="button" class="mini-btn mini-btn--tall mini-btn--danger">Remove</button>
+              </div>
+            </div>
+
+            <p id="photo-error" class="inline-alert hidden" role="alert"></p>
+          </section>
+
+          <!-- STEP 4: YOUR STYLE -->
+          <section class="step-pane hidden" data-pane="style">
+            <div>
+              <div id="style-theme-label" class="section-eyebrow">Colour theme — Midnight Blue</div>
+              <div id="theme-grid" class="theme-grid" role="group" aria-label="Colour themes"></div>
+            </div>
+
+            <div class="export-grid">
+              <button id="save-png-front-btn" type="button" class="primary-btn primary-btn--sm">Save PNG (Front)</button>
+              <button id="save-png-back-btn" type="button" class="mini-btn mini-btn--tall">Save PNG (Back)</button>
+              <button id="print-card-btn" type="button" class="mini-btn mini-btn--tall">Print CR80 (54 × 85.6 mm)</button>
+              <button id="save-local-btn" type="button" class="mini-btn mini-btn--tall mini-btn--mint">Save to My cards</button>
+            </div>
+
+            <p id="export-status" class="export-status hidden" role="status"></p>
+            <p class="privacy-note">
+              This card is labeled as a demo/project ID. Photos stay in your browser and the QR code contains only your name and student ID.
+            </p>
+          </section>
+
+          <!-- Step Navigation -->
+          <div class="step-footer">
+            <button id="step-back-btn" type="button" class="back-btn" disabled>← Back</button>
+            <button id="step-next-btn" type="submit" class="primary-btn primary-btn--sm flex-1">
+              <span id="step-next-label">Next: Your course →</span>
+            </button>
+          </div>
+        </form>
+      </main>
+
+      <!-- Toast message -->
+      <div id="toast" class="toast hidden" role="status"></div>
+
+      <!-- ==================== MY CARDS DRAWER ==================== -->
+      <div id="cards-drawer" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="My cards">
+        <div class="drawer-panel glass-panel">
+          <div class="drawer-header">
+            <div>
+              <h2 class="drawer-title">My cards</h2>
+              <p class="drawer-subtitle">Saved privately in your browser (localStorage)</p>
+            </div>
+            <button id="drawer-close-btn" type="button" class="icon-close-btn" aria-label="Close My cards drawer">✕</button>
+          </div>
+          <div id="drawer-list" class="drawer-body"></div>
+        </div>
+      </div>
+
+      <!-- ==================== HIDDEN FLAT EXPORT & PRINT CONTAINERS ==================== -->
+      <div id="export-portal" class="export-portal" aria-hidden="true">
+        <div id="flat-export-front"></div>
+        <div id="flat-export-back"></div>
+      </div>
+
+      <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+    </div>
+
+    <!-- CDN libraries used strictly for QR generation and PNG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script defer src="./script.js"></script>
   </body>
 </html>
